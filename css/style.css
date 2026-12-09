@@ -2350,6 +2350,34 @@ h1 { font-size: inherit; font-weight: inherit; }
   flex-direction: column;
 }
 
+/* Availability stamp — a sticker slapped across the photo corner.
+   Kept inside the card's bounds: the scroll strip's overflow-x:auto
+   also clips vertically, so anything poking above the card is cut. */
+.accom-a__card--sold-out,
+.accom-a__card--last-spot { position: relative; }
+
+.accom-a__stamp {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  z-index: 1;
+  padding: 6px 12px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--color-white);
+  border: 3px solid var(--color-dark);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(4deg);
+}
+.accom-a__stamp--sold-out  { background: var(--color-pink); font-size: 1.25rem; }
+.accom-a__stamp--last-spot { background: var(--color-orange); transform: rotate(-3deg); }
+
+/* Sold-out rooms keep all their info, but the photo goes flat grey so
+   the tile reads as "gone" at a glance. */
+.accom-a__card--sold-out .accom-a__photo { filter: grayscale(1); opacity: 0.75; }
+
 .accom-a__photo {
   width: 100%;
   aspect-ratio: 3/2;
