@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is the **main website for Nomad Summer Camp (NSC)**, live at nomadsummercamp.com. The GitHub repo is the source of truth: what's on `main` is what's live. Content is currently focused on the Cape Town 2027 edition (Camp Big Daddy), but the site is NSC's permanent web presence.
 
-**What NSC is:** An event series bringing digital nomads and remote workers together for an all-inclusive long-weekend camp experience. New location each time. NSC started in 2023 (Camp Bädäss, Austria). Camp Big Daddy (Cape Town) is becoming an annual edition — the first one was in 2026. Past camps: Austria, Serbia, Mexico, France, Cape Town, Tuscany. Founded and run by Ali, Alex, Julio, and Jeff.
+**What NSC is:** An event series bringing digital nomads and remote workers together for an all-inclusive long-weekend camp experience. Locations change, except Camp Big Daddy, which is yearly in Cape Town. NSC started in 2023 (Camp Bädäss, Austria). The first Camp Big Daddy was in 2026. Past camps: Austria, Serbia, Mexico, France, Cape Town, Tuscany. Founded and run by Ali, Alex and Julio. Jeff is the mascot.
 
 **What people love most about it — in order of importance:**
 1. **Worry-free** — everything is handled (accommodation, all food, all drinks, all activities). They just show up and participate.
@@ -62,8 +62,8 @@ Seven pages, one shared stylesheet:
 | `rankings/index.html` | All-time camper leaderboard (`/rankings`); fetches and aggregates `data/campers.json` client-side |
 | `about/index.html` | About page (`/about`) — "Meet your Counselors" story + a four-card crew grid (Ali, Alex, Julio, Jeff) + a CTA. Copy imported from the live nomadsummercamp.com/about; built with our own components. Real Counselor photos (`counselor-*.webp`). |
 | `past-camps/index.html` | Past Camps (`/past-camps`) — one section per edition, newest first (Allora → Bädäss), with photos. |
-| `imprint/index.html` | Legal disclosure page (`/imprint`) — company details, contact, disclaimer. Linked from the footer. Responsible person: Alexander Holzhammer. One `<!-- TODO -->` left: the Texas SOS registration / filing number. |
-| `privacy/index.html` | Privacy policy (`/privacy`) — covers Tally, Stripe, Beehiiv, GA4, YouTube/Google Fonts, GitHub Pages hosting. Linked from the footer. Written for the intended end-state (GTM is live on all pages; no consent banner yet); `<!-- TODO -->` for retention periods and the cookie-settings control. Not legal advice — needs a review. |
+| `imprint/index.html` | Legal disclosure page (`/imprint`) — company details, contact, disclaimer. Linked from the footer. Responsible person: Alexander Holzhammer. |
+| `privacy/index.html` | Privacy policy (`/privacy`) — covers Tally, Stripe, Beehiiv, GA4, YouTube/Google Fonts, GitHub Pages hosting. Linked from the footer. Written for the intended end-state (GTM is live on all pages; no consent banner yet); one `<!-- TODO -->` left, about self-hosting fonts. Not legal advice — needs a review. |
 | `terms/index.html` | Terms &amp; Conditions (`/terms`) — website use + Camp booking (bookings, deposit/payment via Stripe, cancellations, conduct, liability, photo consent, Texas governing law). Linked from the footer. Not legal advice — needs a review. |
 | `nav.html` | The shared site header, as an HTML fragment. **Edit the nav here — nowhere else.** |
 | `footer.html` | The shared site footer, as an HTML fragment. **Edit the footer here — nowhere else.** |
@@ -104,13 +104,13 @@ The active link is set at runtime by comparing `location.pathname` against each 
 
 On desktop (≥1101px) the header is a fixed 80px bar that collapses to 50px once the page is scrolled — `components.js` toggles `.site-header--scrolled` from a scroll listener; the height and `200ms` transition live in `style.css`. Tablet/mobile keep the header's natural height.
 
-Visual spec — sticky, cream, hard 3px dark bottom rule, no shadow. Left: `NSC` wordmark. Middle: four sub-page links plus a "Newsletter" link that opens the beehiiv popup. Right: the yellow `.btn-primary--sm` CTA on the same Tally form as the hero button.
+Visual spec — sticky, cream, hard 3px dark bottom rule, no shadow. Left: NSC logo image. Middle: four sub-page links plus a "Newsletter" link that opens the beehiiv popup. Right: the yellow `.btn-primary--sm` CTA on the same Tally form as the hero button.
 
 Two deliberate constraints:
 - **Nav links are plain text, never tags or stickers.** Made into pills the bar becomes a sticker sheet competing with the hero, and yellow stops being the one colour that means "click this". Only two things in the bar carry weight: the wordmark and the CTA.
 - **The bar has no shadow.** It is the top edge of the paper, not an object on top of it — and a sticky shadow would drag across all nine sections on scroll.
 
-Below 768px the nav links are hidden and only the wordmark and CTA remain. There is no hamburger menu, by choice: a drawer is more machinery than a four-link site needs, and it is not part of the design vocabulary.
+Below 768px the bar shows the logo, an Instagram icon and a hamburger menu that opens the nav links. The header CTA is hidden because the sticky book bar covers it. The bar hides on scroll down and returns on scroll up.
 
 ### Newsletter (beehiiv popup)
 
@@ -172,7 +172,7 @@ New elements can be introduced where needed — they should feel like a physical
 
 ## Photos
 
-Photo slots (`polaroid__frame`, `sched-b2__photo`, etc.) hold real images (`<img class="polaroid__img">` or the relevant photo class). One schedule card on the landing page still has an empty placeholder div; swap in an `<img>` when the photo exists.
+Photo slots (`polaroid__frame`, `sched-b2__photo`, etc.) hold real images (`<img class="polaroid__img">` or the relevant photo class). The After Party schedule card has no photo on purpose ("We can't show this…"); leave it.
 
 ## Schedule layout
 
